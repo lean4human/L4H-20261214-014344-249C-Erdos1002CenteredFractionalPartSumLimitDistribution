@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=2 时求和包括 k=1 和 k=2。n=0 的空和与 n=1 的零对数属于有限初段，不进入尾部条件。",
+      "clause": "normalized-sum",
+      "conclusion": "原稿减去二分之一，Lean 从二分之一减分数部。反射使两个归一化和在各阈值有同一勒贝格分布。",
+      "definitions": "Finset.Icc 1 n 含两个整数端点。Real.log 是实数自然对数，Int.fract 对 α 乘上实数化的 k 取分数部。",
+      "dependencies": "公式使用 Mathlib 的自然数有限区间、实数自然对数和 Int.fract。符号与原文的桥接由保测反射完成。",
+      "hypotheses": "自然对数归一化的通常解释使用 n≥2。式中各项以零起始偏移计算，α 每次对整段求和统一取值。",
+      "nonvacuity": "例如 n=2、0<α<1/2 时，原号归一化和为 (3α−1)/log 2，说明这一定义给出非恒定的统计量。",
+      "quantifiers": "k 取从 1 到 n 的所有自然数且每个取一次。n 在各项中共用，并且在统计量定义时给定。",
+      "scope_and_credit": "Erdős 印本第 62 页第 3 项给出这一个固定起点、确定长度的和。Kwon 与 Wang 都分析它的反号分布。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整数输入的分数部等于零。固定 n 时，区间内导致某个 kα 为整数的点有限，构成零测集。",
+      "clause": "fractional-part",
+      "conclusion": "每项用分数部与二分之一之差中心化。该算子逐项作用于倍数，不是对整个和再取一次分数部。",
+      "definitions": "Int.fract 是实输入减整数下取整后得到的分数部。交换 k 与 α 的乘法顺序不改变这个实输入。",
+      "dependencies": "Mathlib 的 Int.fract 和实数下取整给出逐项定义。分数部在整数间连续并整体 Borel 可测。",
+      "hypotheses": "定义本身对所有实数成立。无理性只用于反射下的取值关系，其余点可以照常进入下水平集。",
+      "nonvacuity": "实数四分之五的分数部是四分之三。单位开区间上的 k=1 项本身就随 α 改变。",
+      "quantifiers": "题面定义分数部适用于每个实输入 x。目标中每个自然数下标使用实数输入 α 乘上该下标。",
+      "scope_and_credit": "原问的括号记号在双语稿中显式定义。固定 Formal Conjectures 及两份正式声明也使用 Int.fract。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个区间端点均排除，内部有理数可参与原事件且构成零测集。任何下水平事件的测度都在零与一之间。",
+      "clause": "sampling-domain",
+      "conclusion": "取 α 同时满足区间条件及归一化和至多为 c 的事件的概率。这个实值序列是目标中的分布函数。",
+      "definitions": "Set.Ioo (0 : ℝ) 1 给出单位开区间。实直线的 MeasureTheory.volume 是勒贝格测度，并以 toReal 读出有限值。",
+      "dependencies": "有限个分数部的实值和可测，阈值条件和开区间交集可测。有限测度保证 toReal 保留测度数值。",
+      "hypotheses": "单位开区间的总测度为一，限制到此区间即均匀概率。一个样本 α 决定所有求和项。",
+      "nonvacuity": "单位开区间自身有正测度且是概率测度的全空间。固定 n≥2 的事件随 c 改变，较大 c 时包含整个区间。",
+      "quantifiers": "α 是下水平集合中被测度的实变量。构造每个集合时，整数长度 n 和实阈值 c 都已给定。",
+      "scope_and_credit": "这个单参数的空间分布对应 Erdős 主问。Kesten 1960 年结果同时对旋转参数和起点取平均。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若某个 kα 恰为整数，分数部的反射公式可以失效。差异只出现于零测集，因此等号阈值也保留。",
+      "clause": "sign-equivalence",
+      "conclusion": "Lean 的反号和等于原稿的和与反射 T 的复合，几乎处处成立。于是两边对同一个闭阈值 c 的测度逐项相同。",
+      "definitions": "区间反射 T(α)=1−α 自身互逆。若 kα 非整数，则 {kT(α)}={−kα}=1−{kα}，由此原号和在反射下取反。",
+      "dependencies": "使用分数部的整数平移不变性、实数反射保持 Lebesgue 测度和可数集为零测集三项事实。",
+      "hypotheses": "计算反号恒等式时只需 kα 非整数。反射保持单位开区间及勒贝格测度，有理点集测度为零。",
+      "nonvacuity": "T 是把整个区间映到自身的保测双射。反号等价来自对事件取逆像，适用于非恒定的统计量。",
+      "quantifiers": "对每个固定 n≥2 和每个实 c 比较两个下水平集的测度。去掉有理点一次可处理所有正整数 k。",
+      "scope_and_credit": "1964 年印本采用分数部减二分之一。固定 Formal Conjectures 和两个证明项目采用二分之一减分数部。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单调允许平坦区间。只要逐点极限存在，每个实 c 的极限唯一，任何两个满足条款的见证处处相等。",
+      "clause": "common-monotone-witness",
+      "conclusion": "证明目标为原存在性主问给出肯定回答。证明目标的否定须排除所有同时满足这些条款的实函数。",
+      "definitions": "Lean 的 ℝ → ℝ 给出实函数。Monotone 对应印本所说的 non-decreasing，允许在两个不同阈值处取相同数值。",
+      "dependencies": "Monotone 使用实数通常的序。见证的唯一性来自实数极限唯一性和自然数尾滤子非平凡。",
+      "hypotheses": "候选函数须同时满足单调、两端极限和每个阈值的收敛。存在量词之前没有额外的外部参数或前提。",
+      "nonvacuity": "两端极限值零和一排除了常函数。后续定理的中心柯西分布函数同时满足全部条款。",
+      "quantifiers": "存在量词绑定唯一一次 g。单调性展开为任意实数 x≤y 时 g(x)≤g(y)，逐阈值收敛共享同一 g。",
+      "scope_and_credit": "Erdős 主问要求非递减，紧接着把严格递增和连续作为加强预测。显式柯西分布同时证实该预测。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两端条件将单调见证的有限阈值取值限制在闭区间零至一。原问容许在有限阈值上已经取到端值。",
+      "clause": "tail-conditions",
+      "conclusion": "g(c) 在 c 趋于负无穷时趋向零，在 c 趋于正无穷时趋向一，符合原问对极限分布两端的要求。",
+      "definitions": "Filter.atBot 和 Filter.atTop 在实数序上给出负端及正端，nhds 0 与 nhds 1 给出实际的实数极限值。",
+      "dependencies": "这里使用 Mathlib 的实数序滤子与通常拓扑。正向的明确见证用到反正切的极限与正比例缩放。",
+      "hypotheses": "这两项与单调性及所有阈值的收敛合取。无穷只描述趋向方向，g 的定义域是实数。",
+      "nonvacuity": "恒定函数无法同时有两个不同端值。中心柯西见证通过反正切函数的两端极限实现指定的零与一。",
+      "quantifiers": "两个无穷端的极限都约束同一 g，对实数阈值 c 从任意远的负端和正端分别取极限。",
+      "scope_and_credit": "原文写 g 在负无穷为零、正无穷为一。Kwon 和 Wang 的明确公式满足这两个条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c=0 及任何有限正负实数都在量词内。n=0、1 的有限初段对自然数尾滤子无影响。",
+      "clause": "all-thresholds-full-sequence",
+      "conclusion": "每个实阈值的累积概率沿全序列收敛到 g(c)。显式解答给出该值并由柯西分布连续性涵盖所有阈值。",
+      "definitions": "Filter.atTop 是完整自然数序列的尾滤子。nhds (g c) 给出点态实极限，事件内使用小于等于。",
+      "dependencies": "点态收敛使用 Mathlib 的 Tendsto。文献通过分布收敛和极限分布函数处处连续取得全部闭阈值处的极限。",
+      "hypotheses": "候选不对 c 加例外条件。n 逐个确定，α 是每次取测度的变量，单位开区间固定。",
+      "nonvacuity": "尾滤子是真正的趋于无穷条件。收敛到 g(c) 要控制该 c 的全部足够大长度，单个长度无法满足要求。",
+      "quantifiers": "对每个实数 c，先固定 c 再令自然数 n 趋于正无穷。g 的存在量词在外层，同一个 g 供所有 c 使用。",
+      "scope_and_credit": "印本第 62 页的比较符为 ≤。Kwon 的 erdos_1002_cauchy 与 Wang 的 erdos1002 均明确涵盖所有实数阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时区间为空，n=1 时实数对数为零。Lean 的全定义补入这些有限初始项，n≥2 的值逐项一致。",
+      "clause": "deterministic-length",
+      "conclusion": "长度依次取整数趋于无穷。每个长度的测度独立定义，使极限沿整条序列检验固定起点的分布。",
+      "definitions": "第 k 步的位置分数部由 α 乘 k 直接得到，所以初始偏移为零。归一化用该次确定的长度的实数自然对数。",
+      "dependencies": "只用自然数序的尾部不变性及 Real.log 在大于一的实数上为正。零起点直接由项 α·k 确定。",
+      "hypotheses": "题面指定 n≥2 和零起点。Lean 以实数自然对数及不带起点参数的乘积表示，尾滤子保留所有足够大的 n。",
+      "nonvacuity": "自然数可任意大，最终都满足 n≥2。给定长度时，分布仍由单位开区间内连续变化的旋转参数产生。",
+      "quantifiers": "每个长度是自然数 n。在任一给定长度形成事件时，旋转参数是唯一取测度的变量，索引 k 受 n 限制。",
+      "scope_and_credit": "Dolgopyat 与 Sarig 第 2.1 定理还抽取时间并做时间中心化。Frühwirth 与 Hauke 讨论固定旋转参数下的时间分布。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3025a2546b2318418b608d124f4e67859df56fe1071ae793b1a888be93b98986",
+  "repository": "lean4human/L4H-20261214-014344-249C-Erdos1002CenteredFractionalPartSumLimitDistribution",
+  "reviewer_operation": "site-review-JodmMa2cHys2dsfZTBh71dc-qi-ukg911JWoUyYcm5w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原始问题定位到 Paul Erdős, Problems and results on diophantine approximations, Compositio Mathematica 16 (1964), 52–65，第 II 节第 3 项，印本第 62 页、PDF 第 11 页。固定 PDF 的 SHA-256 为 31727bb7ef68a536ee7fc68ef3a793e8b6a78f66af6f6fc5aab9c733731e78cd。核读版面确认原问为 “Is it true that f(α,n) has an asymptotic distribution function?”，其重述以 f(α,n)≤c 的 α 集合测度定义极限。印本紧接 “Probably g(c) will be a strictly increasing continuous function.”，并说据作者所知 Kesten 的相关工作尚未完全解决。第 2 项另问有理逼近集合测度的显式极限。第 63 页校样补记更新第 4 项的 LeVeque 问题。Erdős Problems 的 E1002 页面用于识别题号和对照反号转述。https://users.renyi.hu/~p_erdos/1964-24.pdf#page=11 https://www.numdam.org/item/CM_1964__16__52_0/ https://www.erdosproblems.com/1002\n\n同一 revision 3 管理记录的题号为 L4H-20261214-014344-249C-Erdos1002CenteredFractionalPartSumLimitDistribution，题名、来源、题面、假设与冻结题稿双语段落逐字相符。Lean 文件字节等于管理命题体加上导入 Mathlib 和闭合 Prop 包装，两个文件与同一固定修订的未截断 Git blob 捕获一致。课题标签 number-theory、diophantine-approximation、probability-theory 与丢番图逼近的分布极限相符，来源为 research-paper，form 和 targetRegistration.kind 均为 open-question，origin 登记 Paul Erdős 及所引原文年份 1964。该分类依据原问所在版本，后来的完整答案各自通过两条 written-proof 和两条 prior-solution 引文登记。固定 Formal Conjectures 的 Erdos1002.erdos_1002 陈述用于核对目标，它的占位证明只用于表示待证题。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1002.lean#L42-L49\n\n原号与 Lean 反号在每个 n≥2、每个实 c 的分布函数都相同。对 α 取反射后，k(1−α) 与 −kα 相差整数。去掉可数有理点后，每个正整数 k 的分数部都由 u 变为 1−u。反射保测，因而同一个阈值的闭下水平集在两个写法中测度相同。n≥2 是自然对数作分母的实际范围，延伸到 Lean 中的 n=0、1 对尾部收敛无影响。Kwon 和 Wang 的明确见证均为 g(c)=1/2+(1/π) arctan(2πc)，即中心柯西律、尺度 1/(2π)。正向证明回答整个存在性主问，同时由该函数处处连续且严格递增证实后续预测。否证方向对应不存在任何合格见证。\n\nSangyoon Kwon 的 A Cauchy Limit for a Sawtooth Sum 第 11 版内署 2026 年 8 月 25 日。管理引文固定到 df65b95a89f70893050d4c8eae554232af255519 中的 PDF，定理 1.1 在第 1 页。第 7 节在第 19 页经余项控制及对称性消除确定中心项，并用柯西分布连续性得出全部实阈值处收敛。固定 PDF 与 v11 原稿捕获字节相同，SHA-256 为 e309fe0acb753476a4d0495fa1d801291df51173ba90197c5b0a7c725a3759fb。Zenodo 固定记录 24737691 将 v11 归于 Kwon 并标示 CC BY 4.0。https://github.com/ronut01/erdos1002-lean/blob/df65b95a89f70893050d4c8eae554232af255519/manuscript/erdos1002_cauchy_limit_revision_v11.pdf#page=1 https://doi.org/10.5281/zenodo.24737691\n\nShouqiao Wang 的 A Proposed Solution to Erdős Problem 1002 固定在 a4ae3a7cf494331ab5b297c4680456c95aa38a3b。第 1 页定理 1.1 明确给出完整序列和所有实阈值，第 43 页第 4.4 节用截断极限、Lévy 连续性和柯西分布连续性完成证明。论文首页自报该解由 GPT-5.6 找到，论文署名为 Wang。论文引言把初始出处页误指为 63，本次原题定位采用原印本第 62 页。https://github.com/ShouqiaoW/erdos/blob/a4ae3a7cf494331ab5b297c4680456c95aa38a3b/1002/paper.pdf#page=1 https://users.renyi.hu/~p_erdos/1964-24.pdf#page=11\n\nKwon、Ibrahim Mian 与 Shayaan Siddique 的 Lean 在 df65b95a89f70893050d4c8eae554232af255519 的 Solution.lean 第 23–31 行给出 Erdos1002.erdos_1002，第 35–39 行给出 Erdos1002.erdos_1002_cauchy。第一声明直接给出与冻结目标相同的存在性及全阈值收敛，第二声明识别极限。Palomar PALOMAR-2026-12-03-000022 v1 的记录与机械报告绑定该提交、两个定理、运行 46782755820 第 1 次和 Solution.lean 的 SHA-256 02c643752fded7c653fb29b545acea77d4d57825c9716d5239c7e2cfdd2bf122。报告摘要 b5136301f99ee48418aa05241a77d7b5784ba7a2f686b30ddf1b1cdcdbe156ce 相符，显示 pass 且 con-ron 尝试退出 0。报告的允许公理为 propext、Quot.sound 和 Classical.choice。Kwon 项目顶层 LICENSE 为 Apache-2.0，其复用且有所移植修改的 Wang 基础代码按来源文件声明为 MIT。https://github.com/ronut01/erdos1002-lean/blob/df65b95a89f70893050d4c8eae554232af255519/Solution.lean#L23-L39 https://data.palomar-registry.org/entries/PALOMAR-2026-12-03-000022-v1.json https://data.palomar-registry.org/evidence/PALOMAR-2026-12-03-000022-v1/46bb0b316edd1b4541dce5221feb6909057c4adfd6dc758f31e5b20f8caace77/mechanical-report.json https://github.com/ronut01/erdos1002-lean/blob/df65b95a89f70893050d4c8eae554232af255519/LICENSE https://github.com/ronut01/erdos1002-lean/blob/df65b95a89f70893050d4c8eae554232af255519/wang_substrate/PROVENANCE.md\n\nWang 的 Erdos1002.erdos1002_official 在 a4ae3a7cf494331ab5b297c4680456c95aa38a3b 的 OfficialStatementBridge.lean 第 23–42 行，由 VerifiedMain.lean 的 Erdos1002.erdos1002 给出明确见证，含单调性、两端限制和任意实阈值的极限。固定工作流运行 30076392370 第 1 次的 build 作业 89427958257 成功，工作流检索证明占位并编译，Audit.lean 同时检查两个公开声明、打印公理并核对展开的命题。作为代码许可来源的 b43def81f902a087cc0f27cd8a270986a84aa0f5 含 Wang 的 MIT LICENSE，与 CI 提交的 1002/lean 树同为 a06aad2605e162571d967823ddcb838ea9c01969，论文 blob 同为 9a78c0126e9b05fe8040628a182dfc3875619f5e。CI 记录归于 a4ae3a7cf494331ab5b297c4680456c95aa38a3b，复用时可精确引用含许可的相同代码树。https://github.com/ShouqiaoW/erdos/blob/a4ae3a7cf494331ab5b297c4680456c95aa38a3b/1002/lean/Erdos1002/OfficialStatementBridge.lean#L23-L42 https://github.com/ShouqiaoW/erdos/blob/a4ae3a7cf494331ab5b297c4680456c95aa38a3b/1002/lean/Erdos1002/VerifiedMain.lean#L44-L49 https://github.com/ShouqiaoW/erdos/actions/runs/30076392370/attempts/1 https://github.com/ShouqiaoW/erdos/blob/b43def81f902a087cc0f27cd8a270986a84aa0f5/LICENSE\n\n管理记录的三条普通背景引文有各自适用范围。Kesten 1960 年（原印本引文 [25]）的空间极限同时平均旋转参数和初始位置。Dolgopyat–Sarig 链接稿第 2.1 定理固定起点，联合均匀抽取 α 和不超过 N 的时间 n，减去时间平均并用 log N 归一化。Frühwirth–Hauke 引言第 252–253 页区分这一类平均与固定 α、沿单条轨道研究时间分布的问题。后者的无时间极限结果针对在不同变量上取平均的统计量。三条背景引文都未标为主问的解答。https://doi.org/10.2307/1969938 https://math.umd.edu/~dolgop/QARot13.pdf#page=5 https://ahl.centre-mersenne.org/item/10.5802/ahl.200.pdf#page=2\n\n本次批准冻结修订的来源与目标对应。两份外部形式化及各自的公开核验材料归于外部固定版本。本站目标准入和站内 proved 状态分别由同一永久题号所对应的固定提交、必需 CI 结论与同一运行和尝试的正式产物确认。当前证据是独立来源审核，本站 CI 与证明回执留待各自流程确认。",
+  "source_digest": "e87b9bea28a83443474e71db1c0b3a22517b9f33741bce8f740671942bd2c5b0",
+  "target_id": "proposition"
+}
