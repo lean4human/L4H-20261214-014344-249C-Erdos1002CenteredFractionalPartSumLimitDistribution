@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-014344-249C-Erdos1002CenteredFractionalPartSumLimitDistribution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2d08cb4606a407e8b8b78032db5344808a211d878301cd9944ce946662014489",
+      "source": {
+        "revision": "ee38ec338953fbc59f7b0ade6b759dd1cf64a2f1",
+        "path": "README.md",
+        "sha256": "8e07f82705556fddc602ae539619b848315bc456a4f12d33124c8b9474800372",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problems and results on diophantine approximations, Section II, item 3, printed page 62, Compositio Mathematica 16 (1964).",
+        "prior_credit": "Paul Erdős posed the fixed-start question. Sangyoon Kwon and Shouqiao Wang gave independent written proofs of the Cauchy limit in 2026. Wang supplied one Lean proof. Kwon, Ibrahim Mian, and Shayaan Siddique supplied another Lean proof following Kwon's approach with Gauss-map infrastructure from Wang."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $n$, put\n$$\nF_n(\\alpha)=\\frac{1}{\\log n}\\sum_{k=1}^{n}\\left(\\{k\\alpha\\}-\\frac12\\right).\n$$\n\nDoes there exist a nondecreasing function $g\\colon\\mathbb R\\to\\mathbb R$ with $\\lim_{c\\to-\\infty}g(c)=0$ and $\\lim_{c\\to+\\infty}g(c)=1$ such that, for every real threshold $c$,\n$$\n\\lim_{n\\to\\infty}\\operatorname{Leb}\\{\\alpha\\in(0,1):F_n(\\alpha)\\le c\\}=g(c)\n$$\nalong the full sequence of integers?\n\nThe formal statement uses the opposite sign in the sum. For irrational $\\alpha$, $F_n(1-\\alpha)=-F_n(\\alpha)$. Reflection preserves Lebesgue measure and the rational points have measure zero, so both sums have the same distribution at every $n$.",
+          "title": "Erdős Problem 1002 on the Limiting Distribution of Centered Fractional-Part Sums",
+          "value": "Formalizing the pointwise limit of the distribution functions specifies exactly what is averaged and lets the same target be checked against independent proofs of the fixed-start law."
+        },
+        "zh": {
+          "statement": "对每个 $n$，令\n$$\nF_n(\\alpha)=\\frac{1}{\\log n}\\sum_{k=1}^{n}\\left(\\{k\\alpha\\}-\\frac12\\right).\n$$\n\n是否存在单调不减函数 $g\\colon\\mathbb R\\to\\mathbb R$，满足 $\\lim_{c\\to-\\infty}g(c)=0$ 和 $\\lim_{c\\to+\\infty}g(c)=1$，使得对每个实数阈值 $c$，沿完整整数序列都有\n$$\n\\lim_{n\\to\\infty}\\operatorname{Leb}\\{\\alpha\\in(0,1):F_n(\\alpha)\\le c\\}=g(c) \\, ?\n$$\n\n形式命题采用反号。对无理数 $\\alpha$，有 $F_n(1-\\alpha)=-F_n(\\alpha)$。反射保持勒贝格测度，有理点集的测度为零，所以两种写法在每个 $n$ 下的分布相同。",
+          "title": "Erdős 第 1002 题的中心化分数部和极限分布",
+          "value": "形式化各阈值处的分布函数极限，可以明确测度取在哪个变量上，并用同一个命题核验固定起点极限定律的不同证明。"
+        }
+      }
+    }
+  }
 }
