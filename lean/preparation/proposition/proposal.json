@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "F_n(\\alpha)=\\frac{1}{\\log n}\\sum_{k=1}^{n}\\left(\\{k\\alpha\\}-\\frac12\\right).",
+      "id": "normalized-sum",
+      "lean_fragment": "let f := fun (α : ℝ) (n : ℕ) =>\n    (1 / Real.log (n : ℝ)) *\n      Finset.sum (Finset.Icc (1 : ℕ) n) (fun k => 1 / 2 - Int.fract (α * (k : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对实数 $x$，记 $\\{x\\}=x-\\lfloor x\\rfloor$ 为其分数部。",
+      "id": "fractional-part",
+      "lean_fragment": "Int.fract (α * (k : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\alpha$ be uniformly distributed on $(0,1)$ with respect to Lebesgue measure.",
+      "id": "sampling-domain",
+      "lean_fragment": "(MeasureTheory.volume {α : ℝ | α ∈ Set.Ioo (0 : ℝ) 1 ∧ f α n ≤ c}).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "形式命题采用反号。对无理数 $\\alpha$，有 $F_n(1-\\alpha)=-F_n(\\alpha)$。反射保持勒贝格测度，有理点集的测度为零，所以两种写法在每个 $n$ 下的分布相同。",
+      "id": "sign-equivalence",
+      "lean_fragment": "fun k => 1 / 2 - Int.fract (α * (k : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a nondecreasing function $g\\colon\\mathbb R\\to\\mathbb R$",
+      "id": "common-monotone-witness",
+      "lean_fragment": "∃ g : ℝ → ℝ,\n  Monotone g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "满足 $\\lim_{c\\to-\\infty}g(c)=0$ 和 $\\lim_{c\\to+\\infty}g(c)=1$",
+      "id": "tail-conditions",
+      "lean_fragment": "Filter.Tendsto g Filter.atBot (nhds 0) ∧\n  Filter.Tendsto g Filter.atTop (nhds 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使得对每个实数阈值 $c$，沿完整整数序列都有\n$$\n\\lim_{n\\to\\infty}\\operatorname{Leb}\\{\\alpha\\in(0,1):F_n(\\alpha)\\le c\\}=g(c) \\, ?\n$$",
+      "id": "all-thresholds-full-sequence",
+      "lean_fragment": "∀ c : ℝ,\n    Filter.Tendsto\n      (fun n : ℕ => (MeasureTheory.volume {α : ℝ | α ∈ Set.Ioo (0 : ℝ) 1 ∧ f α n ≤ c}).toReal)\n      Filter.atTop (nhds (g c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer and use the natural logarithm. The rotation starts at zero and the length $n$ is deterministic.",
+      "id": "deterministic-length",
+      "lean_fragment": "let f := fun (α : ℝ) (n : ℕ) =>\n    (1 / Real.log (n : ℝ)) *\n      Finset.sum (Finset.Icc (1 : ℕ) n) (fun k => 1 / 2 - Int.fract (α * (k : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f8e35ea5e4eb2d79744c842a50545f1d18faa4b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target captures convergence at every real threshold along all integer lengths and makes the averaging over the rotation angle explicit. The cited solutions give a centered Cauchy law and establish Erdős’s further prediction of strict increase and continuity.",
+      "credit": "Paul Erdős posed the question. Sangyoon Kwon and Shouqiao Wang gave independent written proofs. Wang supplied one Lean formalization. Kwon, Ibrahim Mian, and Shayaan Siddique formalized Kwon’s approach using Gauss map infrastructure from Wang.",
+      "motivation": "For a fixed rotation start and a deterministic number of steps, varying the rotation angle produces a distribution of centered fractional part sums. Erdős asked whether the distribution functions converge after logarithmic normalization.",
+      "statement": "For each $n$, put\n$$\nF_n(\\alpha)=\\frac{1}{\\log n}\\sum_{k=1}^{n}\\left(\\{k\\alpha\\}-\\frac12\\right).\n$$\n\nDoes there exist a nondecreasing function $g\\colon\\mathbb R\\to\\mathbb R$ with $\\lim_{c\\to-\\infty}g(c)=0$ and $\\lim_{c\\to+\\infty}g(c)=1$ such that, for every real threshold $c$,\n$$\n\\lim_{n\\to\\infty}\\operatorname{Leb}\\{\\alpha\\in(0,1):F_n(\\alpha)\\le c\\}=g(c)\n$$\nalong the full sequence of integers?\n\nThe formal statement uses the opposite sign in the sum. For irrational $\\alpha$, $F_n(1-\\alpha)=-F_n(\\alpha)$. Reflection preserves Lebesgue measure and the rational points have measure zero, so both sums have the same distribution at every $n$.",
+      "title": "Erdős Problem 1002 on the Limiting Distribution of Centered Fractional-Part Sums"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定了对旋转参数取测度的方式，以及沿完整整数序列在每个实数阈值处收敛的要求。所引解答给出中心柯西分布，并证实 Erdős 对严格递增和连续性的进一步预测。",
+      "credit": "Paul Erdős 提出原问。Sangyoon Kwon 与 Shouqiao Wang 各自给出了书面证明。Wang 提供了一份 Lean 形式化。Kwon、Ibrahim Mian 与 Shayaan Siddique 沿 Kwon 的方法完成另一份形式化，并复用 Wang 的高斯映射基础。",
+      "motivation": "从固定起点旋转确定的步数时，改变旋转参数会得到一族中心化分数部和的分布。Erdős 问这些和按自然对数归一化后，分布函数能否逐点收敛。",
+      "statement": "对每个 $n$，令\n$$\nF_n(\\alpha)=\\frac{1}{\\log n}\\sum_{k=1}^{n}\\left(\\{k\\alpha\\}-\\frac12\\right).\n$$\n\n是否存在单调不减函数 $g\\colon\\mathbb R\\to\\mathbb R$，满足 $\\lim_{c\\to-\\infty}g(c)=0$ 和 $\\lim_{c\\to+\\infty}g(c)=1$，使得对每个实数阈值 $c$，沿完整整数序列都有\n$$\n\\lim_{n\\to\\infty}\\operatorname{Leb}\\{\\alpha\\in(0,1):F_n(\\alpha)\\le c\\}=g(c) \\, ?\n$$\n\n形式命题采用反号。对无理数 $\\alpha$，有 $F_n(1-\\alpha)=-F_n(\\alpha)$。反射保持勒贝格测度，有理点集的测度为零，所以两种写法在每个 $n$ 下的分布相同。",
+      "title": "Erdős 第 1002 题的中心化分数部和极限分布"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-014344-249C-Erdos1002CenteredFractionalPartSumLimitDistribution",
+  "review_scope": {
+    "boundary_cases": "α=0 与 α=1 被开区间排除。固定 n 的分数部跳点是有限个有理数，反射论证可同时去掉可数有理点。事件包含等于 c 的点。自然数滤子的尾部从 n≥2 开始即可，Lean 在 n=0、1 的全定义不改变极限。",
+    "correspondence": {
+      "conclusion": "存在同一个从实数到实数的单调不减函数，其在负无穷、正无穷的极限分别为零和一。对每个实数阈值，沿全体自然数长度的下水平集测度极限等于该函数在此处的值。",
+      "correspondence": "两种语言与 1964 年印本一致。冻结 Lean 沿用固定 Formal Conjectures 声明的反号。反射 α↦1−α 保持区间与勒贝格测度，并在有理零测集之外翻转中心化和，逐个 n、c 给出两种和的分布函数相等。",
+      "definitions": "原文的 (kα) 指 kα 的分数部。题面用实数减去下取整说明它。Lean 用 Int.fract，并在自然数闭区间 1 到 n 逐项求和。先用实数自然对数倒数作尺度，再对下水平集取实数值的勒贝格测度。",
+      "hypotheses": "每个确定的整数长度 n 对 α 在单位开区间取勒贝格测度。起点为零。n≥2 保证自然对数为正。有限个较小输入对自然数尾部的极限无影响。",
+      "reviewer": "site-review-JodmMa2cHys2dsfZTBh71dc-qi-ukg911JWoUyYcm5w",
+      "scope": "准入范围为第 3 项存在性主问。原文另预测极限函数严格递增且连续，两份显式柯西极限定理均覆盖该加强结论。原文第 2 项和第 4 项各是独立问题。",
+      "source_statement": "Paul Erdős 在 Compositio Mathematica 第 16 卷（1964 年）第 II 节第 3 项、印本第 62 页，询问固定起点的分数部和能否得到渐近分布函数，并用所有阈值处的闭下水平集测度写出存在性问题。https://users.renyi.hu/~p_erdos/1964-24.pdf#page=11"
+    },
+    "dependencies": "Lean 目标导入 Mathlib。冻结文件逐字包裹管理记录的命题体，并与固定 Formal Conjectures 声明同型。两种语言的实际题面各 10 式、假设各 6 式均通过指定 KaTeX 0.19.1 严格渲染，核对了求和上下限、反号、开区间和闭阈值。本站准入以及本站证明方向须以题仓对应固定提交、必需 CI 及同次产物为准。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1002.lean#L42-L49",
+    "domains": "α、中间分数部的输入、阈值 c 和 g 的自变量及值都属实数。k 和 n 属自然数且乘积及自然对数使用实数转换。α∈(0,1) 只约束计入测度的点，g 的同一个存在见证作用于整个实轴。",
+    "nonvacuity": "单位开区间测度为一。n=2 时原号统计量在 α∈(0,1/2) 上为 (3α−1)/log 2，随 α 变化。全自然数尾滤子和实数两个无穷滤子均给出真正的极限条件。显式中心柯西分布提供有两端极限的见证。",
+    "preparer": "site-publication-4f8e35ea5e4eb2d79744c842a50545f1d18faa4b",
+    "reviewer": "site-review-JodmMa2cHys2dsfZTBh71dc-qi-ukg911JWoUyYcm5w",
+    "source_sha256": "e87b9bea28a83443474e71db1c0b3a22517b9f33741bce8f740671942bd2c5b0",
+    "target_digest": "2d08cb4606a407e8b8b78032db5344808a211d878301cd9944ce946662014489"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Problems and results on diophantine approximations, Section II, item 3, printed page 62, Compositio Mathematica 16 (1964).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the fixed-start question. Sangyoon Kwon and Shouqiao Wang gave independent written proofs of the Cauchy limit in 2026. Wang supplied one Lean proof. Kwon, Ibrahim Mian, and Shayaan Siddique supplied another Lean proof following Kwon's approach with Gauss-map infrastructure from Wang.",
+    "revision": "4f8e35ea5e4eb2d79744c842a50545f1d18faa4b",
+    "sha256": "e87b9bea28a83443474e71db1c0b3a22517b9f33741bce8f740671942bd2c5b0"
+  },
+  "source_digest": "e87b9bea28a83443474e71db1c0b3a22517b9f33741bce8f740671942bd2c5b0",
+  "sources": {
+    "README.md": {
+      "sha256": "e87b9bea28a83443474e71db1c0b3a22517b9f33741bce8f740671942bd2c5b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ g : ℝ → ℝ,\n  Monotone g ∧\n  Filter.Tendsto g Filter.atBot (nhds 0) ∧\n  Filter.Tendsto g Filter.atTop (nhds 1) ∧\n  let f := fun (α : ℝ) (n : ℕ) =>\n    (1 / Real.log (n : ℝ)) *\n      Finset.sum (Finset.Icc (1 : ℕ) n) (fun k => 1 / 2 - Int.fract (α * (k : ℝ)))\n  ∀ c : ℝ,\n    Filter.Tendsto\n      (fun n : ℕ => (MeasureTheory.volume {α : ℝ | α ∈ Set.Ioo (0 : ℝ) 1 ∧ f α n ≤ c}).toReal)\n      Filter.atTop (nhds (g c))\n)\n",
+    "state": "preparing",
+    "target_digest": "2d08cb4606a407e8b8b78032db5344808a211d878301cd9944ce946662014489"
+  },
+  "target_id": "proposition"
+}
